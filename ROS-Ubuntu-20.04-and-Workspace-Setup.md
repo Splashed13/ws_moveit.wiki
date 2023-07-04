@@ -92,7 +92,7 @@ The main mechanism used by ROS **nodes** to communicate is by sending and receiv
 <img width="484" alt="image" src="https://user-images.githubusercontent.com/71549279/216201976-b21bd39d-547c-4101-b4b3-9fce66efcd51.png">
 
 
-## Moveit Setup
+## Workspace Setup
 Now that ROS Noetic has been installed we can build MOVEIT from source (https://moveit.ros.org/install/source/)
 
 1. Firstly ensure the latest versions of the packages are installed: 
