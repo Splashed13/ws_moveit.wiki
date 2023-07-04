@@ -91,8 +91,12 @@ The main mechanism used by ROS **nodes** to communicate is by sending and receiv
 
 <img width="484" alt="image" src="https://user-images.githubusercontent.com/71549279/216201976-b21bd39d-547c-4101-b4b3-9fce66efcd51.png">
 
+---
 
-## Workspace Setup
+# Workspace Setup
+
+## Clone the Repo
+
 Now that ROS Noetic has been installed we can build MOVEIT from source (https://moveit.ros.org/install/source/)
 
 1. Firstly ensure the latest versions of the packages are installed: 
@@ -127,3 +131,27 @@ Source the moveit workspace:
 ```
 source devel/setup.bash
 ```
+
+## Install Dependencies
+### PCL (Point Cloud Library C++) 
+* Install the system PCL and ROS PCL package **(For creating PCD files from the XYZRGB PointCloud2 messages)**
+```
+sudo apt-get install libpcl-dev ros-noetic-perception-pcl pcl-tools
+``` 
+
+### Open3D 
+* Install open3D for python **(For interpreting PointCloud data)**
+```
+pip install open3d
+```
+
+### Realsense2 ROS packages 
+* Install the Realsense2 ROS packages **(Required for physical camera integration)**
+```
+sudo apt-get install ros-noetic-realsense2-camera ros-noetic-realsense2-description
+```
+
+### GGCNN Package
+* Follow the setup instructions from the [GGCNN](https://github.com/dougsm/ggcnn) repository
+
+
