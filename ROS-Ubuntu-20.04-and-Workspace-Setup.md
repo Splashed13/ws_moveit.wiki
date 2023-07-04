@@ -48,7 +48,7 @@ If you don't have a system-wide installation of Python, or if you want to use a 
 
 ---
 
-### ROS workspace structure
+## ROS workspace structure
 **How a ROS workspace is structured**
 
 A ROS workspace is a directory on your computer where you can store and manage your ROS packages, libraries, and other files related to your ROS projects. A typical ROS workspace is laid out as follows:
@@ -69,7 +69,7 @@ To create a new ROS workspace using the catkin build tool, you can follow these 
 
 3. Run the `catkin build` command to build your ROS packages and generate the necessary files and resources. This will create the **_build_** and **_devel_** directories, where the intermediate and generated files will be stored.
 
-### ROS Topics, Nodes and Messages
+## ROS Topics, Nodes and Messages
 The main mechanism used by ROS **nodes** to communicate is by sending and receiving **messages**. The messages are organized into specific categories called **topics**. Nodes may publish messages on a particular topic or subscribe to a topic to receive information.
 [source](https://subscription.packtpub.com/book/hardware-&-creative/9781788479592/1/ch01lvl1sec13/ros-nodes-topics-and-messages#:~:text=The%20information%20in%20ROS%20is,is%20published%20by%20the%20node.)
 
