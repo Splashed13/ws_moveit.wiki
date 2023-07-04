@@ -1,4 +1,4 @@
-## ROS Noetic Installation
+# ROS Noetic Installation
 
 **Follow the steps below to install ROS Noetic**
 
