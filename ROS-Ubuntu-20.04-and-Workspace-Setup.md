@@ -152,6 +152,6 @@ sudo apt-get install ros-noetic-realsense2-camera ros-noetic-realsense2-descript
 ```
 
 ### GGCNN Package
-* Follow the setup instructions from the [GGCNN](https://github.com/dougsm/ggcnn) repository
+* Follow the setup instructions from the [GGCNN](https://github.com/dougsm/ggcnn) repository and ensure all necessary models are downloaded and python dependencies satisfied. 
 
 
