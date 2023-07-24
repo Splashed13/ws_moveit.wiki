@@ -1,4 +1,4 @@
-## Moveit Setup
+# Moveit Setup
 Now that ROS Noetic has been installed we can clone and build the repo
 
 1. Firstly ensure the latest versions of the packages are installed: 
