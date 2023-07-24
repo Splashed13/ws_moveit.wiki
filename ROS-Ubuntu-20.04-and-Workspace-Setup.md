@@ -93,6 +93,7 @@ The main mechanism used by ROS **nodes** to communicate is by sending and receiv
 
 ---
 # Workspace setup
+The workspace consists of a number of moveit packages alongside Franka Panda configuration packages required for the control and vision aspects of the project. 
 ## Moveit Setup
 Now that ROS Noetic has been installed we can clone and build the repo
 
