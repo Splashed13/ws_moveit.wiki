@@ -12,11 +12,11 @@ Noteworthy adjustments to the configuration files in the above packages from the
 
 1. ~~Fix the robot to the world coordinate system~~ 
 2. ~~Add damping to the joint specifications~~ 
-3. Add inertia matrices and masses to the links
-4. Add friction and colorize the links
+3. Added inertia matrices and masses to the links
+4. Added friction and colorize the links
 5. Configure gazebo_ros_control, transmissions and actuators
-6. Adjust auto-generated ros_controllers.yaml
-7. Adjust auto-generated ros_controllers.launch
+6. Ensure correct ros_controllers.yaml
+7. Ensure correct ros_controllers.launch
   
 
 ## RVIZ
