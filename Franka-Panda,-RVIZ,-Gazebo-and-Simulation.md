@@ -4,6 +4,7 @@ The repo contains a number of packages to provide functionality for the pick and
 
 ## Franka Panda Arm, Gripper, Plugins
 
+### Franka Panda Arm setup for Gazebo integration
 The Franka Panda is a 7-degrees-of-freedom robotic arm known for its high-quality design, human-like precision, sensitivity, and direct torque control. The accompanying gripper is capable of finely controlled and adaptive grasping. The visual model is defined by the panda.urdf.xacro provided in the Franka ROS [package](https://github.com/Splashed13/ws_moveit/tree/main/src/franka_ros) which has been adapted from [here](https://github.com/frankaemika/franka_ros) and adjusted to suit the purposes of visual feedback from a simulated RGBD camera via this realsense_gazebo [plugin](https://github.com/m-tartari/realsense_gazebo_plugin) and [description](https://github.com/m-tartari/realsense_gazebo_description) for gazebo. 
 
 The [panda_moveit_config](https://github.com/ros-planning/panda_moveit_config) package provides a MoveIt configuration for the Franka Emika Panda robotic arm. It includes settings for kinematics, robot description, joint limits, and planning scenes, making it essential for motion planning, visualization, and interfacing with the Panda arm in a ROS environment.
@@ -92,10 +93,33 @@ The friction for the fingers are set with a macro `gazebo-friction` taking diffe
 
 For the gazebo:=true tag the ros control arguments and parameters are set from macros within [src/franka_ros/franka_description/robots/common/franka_robot.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/franka_robot.xacro) 
 
-6. Ensure correct ros_controllers.yaml see [src/panda_moveit_config/config/ros_controllers.yaml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/config/ros_controllers.yaml)
+6. Ensure correct ros_controllers.yaml see [src/panda_moveit_config/config/ros_controllers.yaml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/config/ros_controllers.yaml) values are sourced from this [blog post](https://erdalpekel.de/?p=55).
 
-7. Ensure correct ros_controllers.launch 
-  
+7. Ensure correct [ros_controllers.launch ](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/launch/ros_controllers.launch) 
+```
+<!-- Load and start the controllers -->
+<node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen"
+   args="$(arg transmission)_joint_trajectory_controller joint_state_controller panda_hand_controller panda_arm_controller" />
+```
+
+### Plugins and Perception 
+The simulation environment allows for PointCloud2 messages containing XYZRGB data to be published to the topic `/camera/depth/color/points` allowing .pcd files to be created with the `point_cloud_subscriber` node. Camera configuration parameters can be set notably parent="link*" and origin xyz="" rpy"" are used to set the camera pose (at the depth camera sensor) whilst align_depth=bool when true causes the depth images to align with the color images with the resolution of the depth camera changed to match the resolution of the color camera 1920x1080 alongside the matching of FOV. 
+
+
+**realsense_gazebo_*** packages
+
+The simulation will use gazebo plugins that simulate the RGBD capabilities of the realsense D435 intel cameras. The plugins are a tweaked version of a forked library by pal-robotics [realsense_gazebo_plugin](https://github.com/m-tartari/realsense_gazebo_plugin) that uses models from [realsense_gazebo_description](https://github.com/m-tartari/realsense_gazebo_description). 
+
+**Perception MoveIt**
+
+
+
+
+
+## Launch Files
+
+
+
 ## RVIZ
 
 The following command will launch RVIZ with the Franka Panda model on its own without gazebo integration. It relies on the configuration and launch files provided by the _**franka_ros**_ and _**panda_moveit_config**_ packages.  
