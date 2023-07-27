@@ -73,7 +73,7 @@ Noteworthy adjustments to the configuration files in the above packages from the
   </xacro:macro>
 
 ```
-This panda_gazebo macro is called in [src/franka_ros/franka_description/robots/panda/panda.urdf.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/panda/panda.urdf.xacro) with the following lines:
+The above `panda_gazebo` macro is called in [src/franka_ros/franka_description/robots/panda/panda.urdf.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/panda/panda.urdf.xacro) with the following lines:
 ```
 <xacro:include filename="$(find franka_description)/robots/common/utils.xacro"/>
 
@@ -95,7 +95,7 @@ For the gazebo:=true tag the ros control arguments and parameters are set from m
 
 6. Ensure correct ros_controllers.yaml see [src/panda_moveit_config/config/ros_controllers.yaml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/config/ros_controllers.yaml) values are sourced from this [blog post](https://erdalpekel.de/?p=55).
 
-7. Ensure correct [ros_controllers.launch ](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/launch/ros_controllers.launch) 
+7. Ensure correct [ros_controllers.launch](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/launch/ros_controllers.launch) 
 ```
 <!-- Load and start the controllers -->
 <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen"
@@ -103,12 +103,25 @@ For the gazebo:=true tag the ros control arguments and parameters are set from m
 ```
 
 ### Plugins and Perception 
-The simulation environment allows for PointCloud2 messages containing XYZRGB data to be published to the topic `/camera/depth/color/points` allowing .pcd files to be created with the `point_cloud_subscriber` node. Camera configuration parameters can be set notably parent="link*" and origin xyz="" rpy"" are used to set the camera pose (at the depth camera sensor) whilst align_depth=bool when true causes the depth images to align with the color images with the resolution of the depth camera changed to match the resolution of the color camera 1920x1080 alongside the matching of FOV. 
+The simulation environment allows for PointCloud2 messages containing XYZRGB data to be published to the topic `/camera/depth/color/points` allowing .pcd files to be created with the `point_cloud_subscriber` node. Camera configuration parameters can be set notably `parent="link*" and origin xyz="" rpy""` are used to set the camera pose (pose frame at the depth camera sensor.. i think) whilst `align_depth=bool` when true causes the depth images to align with the color images with the resolution of the depth camera changed to match the resolution of the color camera (1920x1080) alongside the matching of FOVs. Other published topics include `depth` and `color` images. 
 
+> **Note:** Investigate YOLOv8 to perform segmentation and pose extraction such that the option for object selection via a user prompt is a possibility. 
 
 **realsense_gazebo_*** packages
 
-The simulation will use gazebo plugins that simulate the RGBD capabilities of the realsense D435 intel cameras. The plugins are a tweaked version of a forked library by pal-robotics [realsense_gazebo_plugin](https://github.com/m-tartari/realsense_gazebo_plugin) that uses models from [realsense_gazebo_description](https://github.com/m-tartari/realsense_gazebo_description). 
+The simulation will use gazebo plugins that simulate the RGBD capabilities of the realsense D435 intel cameras. The plugins are a tweaked version of a forked library by pal-robotics [realsense_gazebo_plugin](https://github.com/m-tartari/realsense_gazebo_plugin) that uses models from [realsense_gazebo_description](https://github.com/m-tartari/realsense_gazebo_description). The camera is called from within the `panda.urdf.xacro` with:
+
+```
+<!-- Scene view (D435 optimal range 0.3m-10m) -->
+<xacro:if value="$(optenv INCLUDE_D435_CAMERA false)">
+  <xacro:include filename="$(find realsense_gazebo_description)/urdf/_d435.urdf.xacro"/>
+  <xacro:sensor_d435  parent="panda_link0" name="D435_camera1" topics_ns="D435_camera1" align_depth="true" visualize="true" enable_pointCloud="true" clip_distance="10">
+    <origin xyz="0.0 0.4 0.425" rpy="0.0 0.26 -0.58875"/>
+  </xacro:sensor_d435>
+</xacro:if>
+```
+
+This setup alone publishes the PointCloud2 messages which can then be visualised in RVIZ ... 
 
 **Perception MoveIt**
 
