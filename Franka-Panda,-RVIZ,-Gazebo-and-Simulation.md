@@ -10,8 +10,8 @@ The [panda_moveit_config](https://github.com/ros-planning/panda_moveit_config) p
 
 Noteworthy adjustments to the configuration files in the above packages from their original repos to enable simulation in Gazebo are as follows (note: moveit tutorials regarding [gazebo integration](https://ros-planning.github.io/moveit_tutorials/doc/gazebo_simulation/gazebo_simulation.html) cover a majority of these changes):
 
-1. ~~Fix the robot to the world coordinate system~~ 
-2. ~~Add damping to the joint specifications~~ 
+1. ~~Fix the robot to the world coordinate system~~ (Default in Franka Description) 
+2. ~~Add damping to the joint specifications~~ (Default in Franka Description)
 3. Added inertia matrices and masses to the links where the inertial properties are taken from identification results published in **_Identification of the Franka Emika PandaRobot With Retrieval of Feasible Parameters Using Penalty-Based Optimization_** with the values located in [src/franka_ros/franka_description/robots/common/inertial.yaml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/inertial.yaml) using the macro `interial_props` from the [utils.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/utils.xacro) file. 
 
 [src/franka_ros/franka_description/robots/common/franka_arm.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/franka_arm.xacro)
@@ -36,7 +36,7 @@ Noteworthy adjustments to the configuration files in the above packages from the
 ```
 4. Added friction and colorize the link the macro below added to [src/franka_ros/franka_description/robots/common/utils.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/utils.xacro)
 ```
-  <!-- Colourize the links -->
+  <!-- Colourize and add friction to the links -->
   <xacro:macro name="panda_gazebo" params="arm_id">
   <xacro:macro name="arm_gazebo" params="link">
           <gazebo reference="${link}">
@@ -80,13 +80,22 @@ This panda_gazebo macro is called in [src/franka_ros/franka_description/robots/p
 
 <xacro:panda_gazebo arm_id="$(arg arm_id)" />
 ```
-5. Configure gazebo_ros_control, transmissions and actuators; ros control [documentation](https://classic.gazebosim.org/tutorials?tut=ros_control
 
+The friction for the fingers are set with a macro `gazebo-friction` taking different friction coefficient values and may require further argument [tuning in utils.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/utils.xacro) to ensure stable grasping. 
 
-6. Ensure correct ros_controllers.yaml
-7. Ensure correct ros_controllers.launch
+```
+<xacro:gazebo-friction link="${arm_id}_leftfinger" mu="1.13" />
+<xacro:gazebo-friction link="${arm_id}_rightfinger" mu="1.13" />
+```
+
+5. Configure gazebo_ros_control, transmissions and actuators; ros control [documentation](https://classic.gazebosim.org/tutorials?tut=ros_control) 
+
+For the gazebo:=true tag the ros control arguments and parameters are set from macros within [src/franka_ros/franka_description/robots/common/franka_robot.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/franka_robot.xacro) 
+
+6. Ensure correct ros_controllers.yaml see [src/panda_moveit_config/config/ros_controllers.yaml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/config/ros_controllers.yaml)
+
+7. Ensure correct ros_controllers.launch 
   
-
 ## RVIZ
 
 The following command will launch RVIZ with the Franka Panda model on its own without gazebo integration. It relies on the configuration and launch files provided by the _**franka_ros**_ and _**panda_moveit_config**_ packages.  
