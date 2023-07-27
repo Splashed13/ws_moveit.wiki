@@ -12,9 +12,77 @@ Noteworthy adjustments to the configuration files in the above packages from the
 
 1. ~~Fix the robot to the world coordinate system~~ 
 2. ~~Add damping to the joint specifications~~ 
-3. Added inertia matrices and masses to the links
-4. Added friction and colorize the links
-5. Configure gazebo_ros_control, transmissions and actuators
+3. Added inertia matrices and masses to the links where the inertial properties are taken from identification results published in **_Identification of the Franka Emika PandaRobot With Retrieval of Feasible Parameters Using Penalty-Based Optimization_** with the values located in [src/franka_ros/franka_description/robots/common/inertial.yaml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/inertial.yaml) using the macro `interial_props` from the [utils.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/utils.xacro) file. 
+
+[src/franka_ros/franka_description/robots/common/franka_arm.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/franka_arm.xacro)
+```
+    <!-- if gazebo arguement is true add interial properties using xacro macro for link 0-7 -->
+    <xacro:if value="${gazebo}">
+      <xacro:inertial_props name="link0"/>
+      <xacro:inertial_props name="link1"/>
+      <xacro:inertial_props name="link2"/>
+      <xacro:inertial_props name="link3"/>
+      <xacro:inertial_props name="link4"/>
+      <xacro:inertial_props name="link5"/>
+      <xacro:inertial_props name="link6"/>
+      <xacro:inertial_props name="link7"/>
+    </xacro:if>
+```
+[src/franka_ros/franka_description/robots/common/franka_hand.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/franka_hand.xacro)
+```
+  <xacro:if value="${gazebo}">
+        <xacro:inertial_props name="hand" />
+    </xacro:if>
+```
+4. Added friction and colorize the link the macro below added to [src/franka_ros/franka_description/robots/common/utils.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/common/utils.xacro)
+```
+  <!-- Colourize the links -->
+  <xacro:macro name="panda_gazebo" params="arm_id">
+  <xacro:macro name="arm_gazebo" params="link">
+          <gazebo reference="${link}">
+              <material>Gazebo/White</material>
+              <mu1>0.2</mu1>
+              <mu2>0.2</mu2>
+          </gazebo>
+      </xacro:macro>
+      <xacro:macro name="hand_gazebo" params="link">
+          <gazebo reference="${link}">
+              <material>Gazebo/Grey</material>
+              <mu1>0.2</mu1>
+              <mu2>0.2</mu2>
+          </gazebo>
+      </xacro:macro>
+      <xacro:macro name="hand_gazebo_no_friction" params="link">
+          <gazebo reference="${link}">
+              <material>Gazebo/Grey</material>
+          </gazebo>
+      </xacro:macro>
+      <xacro:arm_gazebo link="${arm_id}_link0"/>
+      <xacro:arm_gazebo link="${arm_id}_link1"/>
+      <xacro:arm_gazebo link="${arm_id}_link2"/>
+      <xacro:arm_gazebo link="${arm_id}_link3"/>
+      <xacro:arm_gazebo link="${arm_id}_link4"/>
+      <xacro:arm_gazebo link="${arm_id}_link5"/>
+      <xacro:arm_gazebo link="${arm_id}_link6"/>
+      <xacro:hand_gazebo link="${arm_id}_link7"/>
+      <xacro:hand_gazebo link="${arm_id}_link8"/>
+      <xacro:hand_gazebo link="${arm_id}_hand"/>
+      <xacro:hand_gazebo_no_friction link="${arm_id}_rightfinger"/>
+      <xacro:hand_gazebo_no_friction link="${arm_id}_leftfinger"/>
+  </xacro:macro>
+
+```
+This panda_gazebo macro is called in [src/franka_ros/franka_description/robots/panda/panda.urdf.xacro](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/franka_ros/franka_description/robots/panda/panda.urdf.xacro) with the following lines:
+```
+<xacro:include filename="$(find franka_description)/robots/common/utils.xacro"/>
+
+<!-- xacro:Franka_Robot <args> -->
+
+<xacro:panda_gazebo arm_id="$(arg arm_id)" />
+```
+5. Configure gazebo_ros_control, transmissions and actuators; ros control [documentation](https://classic.gazebosim.org/tutorials?tut=ros_control
+
+
 6. Ensure correct ros_controllers.yaml
 7. Ensure correct ros_controllers.launch
   
