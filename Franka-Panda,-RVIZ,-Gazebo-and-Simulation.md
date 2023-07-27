@@ -123,8 +123,8 @@ The simulation will use gazebo plugins that simulate the RGBD capabilities of th
 
 This setup alone publishes the PointCloud2 messages which can then be visualised in RVIZ ... 
 
-**Perception MoveIt**
-
+**Perception MoveIt and Occupancy Map Updater**
+MoveIt provides perception packages that allow the construction of collision scene in the form of an Occupancy Map- YAML configuration files are required to set the parameters of the [Occupancy Map Updater](https://ros-planning.github.io/moveit_tutorials/doc/perception_pipeline/perception_pipeline_tutorial.html) service. The following config file was added to enable the perception sensor plugin to convert the pointcloud data from the realsense D435 camera [sensors_d435_pointcloud.yaml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/config/sensors_d435_pointcloud.yaml). 
 
 
 
