@@ -4,7 +4,7 @@ The repo contains a number of packages to provide functionality for the pick and
 
 # Franka Panda Arm, Gripper, Plugins and Perception
 
-## Franka Panda Arm setup for Gazebo integration
+## Franka Panda Arm Gazebo integration
 The Franka Panda is a 7-degrees-of-freedom robotic arm known for its high-quality design, human-like precision, sensitivity, and direct torque control. The accompanying gripper is capable of finely controlled and adaptive grasping. The visual model is defined by the panda.urdf.xacro provided in the Franka ROS [package](https://github.com/Splashed13/ws_moveit/tree/main/src/franka_ros) which has been adapted from [here](https://github.com/frankaemika/franka_ros) and adjusted to suit the purposes of visual feedback from a simulated RGBD camera via this realsense_gazebo [plugin](https://github.com/m-tartari/realsense_gazebo_plugin) and [description](https://github.com/m-tartari/realsense_gazebo_description) for gazebo. 
 
 The [panda_moveit_config](https://github.com/ros-planning/panda_moveit_config) package provides a MoveIt configuration for the Franka Emika Panda robotic arm. It includes settings for kinematics, robot description, joint limits, and planning scenes, making it essential for motion planning, visualization, and interfacing with the Panda arm in a ROS environment.
@@ -102,12 +102,12 @@ For the gazebo:=true tag the ros control arguments and parameters are set from m
    args="$(arg transmission)_joint_trajectory_controller joint_state_controller panda_hand_controller panda_arm_controller" />
 ```
 
-### Plugin and Perception 
+## Plugin and Perception 
 The simulation environment allows for PointCloud2 messages containing XYZRGB data to be published to the topic `/camera/depth/color/points` allowing .pcd files to be created with the `point_cloud_subscriber` node. Camera configuration parameters can be set notably `parent="link*" and origin xyz="" rpy""` are used to set the camera pose (pose frame at the depth camera sensor.. iirc) whilst `align_depth=bool` when true causes the depth images resolution and FOV to align with the color images(1920x1080) parameters. Other published topics include `depth` and `color` data. 
 
 > **Note:** Investigate YOLOv8 to perform segmentation and pose extraction such that the option for object selection via a user prompt is a possibility. 
 
-**realsense_gazebo_*** packages
+### realsense_gazebo_ packages
 
 The simulation will use gazebo plugins that simulate the RGBD capabilities of the realsense D435 intel cameras. The plugins are a tweaked version of a forked library by pal-robotics [realsense_gazebo_plugin](https://github.com/m-tartari/realsense_gazebo_plugin) that uses models from [realsense_gazebo_description](https://github.com/m-tartari/realsense_gazebo_description). The camera is called from within the `panda.urdf.xacro` with launch arguments `use_camera1` or `use_camera2`. 
 
@@ -127,7 +127,7 @@ The Intel RealSense D435 is a stereo depth camera that is commonly used in robot
 * **Software:** The RealSense SDK 2.0 is the primary software for interacting with the D435. This provides a wide range of functionalities, including accessing the depth and color data streams, configuring the camera, and performing basic processing on the depth data.
 * **Power Consumption:** The D435 consumes around 1.5W of power when streaming depth and color at 30 FPS.
 
-**Perception MoveIt and Occupancy Map Updater**
+### Perception MoveIt and Occupancy Map Updater
 MoveIt provides perception packages that allow the construction of collision scene in the form of an Occupancy Map- YAML configuration files are required to set the parameters of the [Occupancy Map Updater](https://ros-planning.github.io/moveit_tutorials/doc/perception_pipeline/perception_pipeline_tutorial.html) service. The following config file was added to enable the perception sensor plugin to convert the pointcloud data from the realsense D435 camera [sensors_d435_pointcloud.yaml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/config/sensors_d435_pointcloud.yaml). 
 
 Next the [sensor_manager.launch.xml](https://github.com/Splashed13/ws_moveit/blob/1410d77eeebac72597f212093d5b6103ab063ae7/src/panda_moveit_config/launch/sensor_manager.launch.xml) file is edited such that a sensor type of 'pointcloud' can be specified (depth image data for sensor_manager parameters not set yet but 'depthmap' image is also an option for sensor type once configured). 
