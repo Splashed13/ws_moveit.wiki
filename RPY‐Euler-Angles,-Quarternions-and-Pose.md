@@ -16,7 +16,7 @@ A quaternion is a 4D vector that can be represented as q = [w, x, y, z], where w
 
 In terms of pose manipulation in MoveIt!, or any other robotics system, we often use quaternions to represent and manipulate the orientation part of the pose.
 
-## Non-Commutative Nature and Ordering.
+## Non-Commutative Nature and Ordering
 
 Quaternion multiplication, which corresponds to composing rotations, is non-commutative; that is, the order in which rotations are applied matters. The operation of multiplying quaternions is associated with the operation of applying rotations. If we have two quaternions, say q1 and q2, representing two rotations, then the quaternion product q1*q2 represents the rotation q1 followed by the rotation q2.
 
