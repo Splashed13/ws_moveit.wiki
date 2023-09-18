@@ -179,3 +179,8 @@ rosrun panda_moveit pick_and_place.py
 
 ![arm4](https://user-images.githubusercontent.com/71549279/219283672-5038713b-be5f-4694-a2b1-368e434a1e52.gif)
 
+### Useful Commands
+A diagnostic utility in the MoveIt ROS package that prints detailed information about the robot model and planning scene. It shows data such as joint and link names, allowed collision matrices, end-effector details, and kinematic chains, among other properties. This tool is useful for verifying that MoveIt's internal representation of the robot, derived from URDF and SRDF files, is correct and for debugging any inconsistencies.
+```
+rosrun moveit_ros_planning moveit_print_planning_model_info
+```
